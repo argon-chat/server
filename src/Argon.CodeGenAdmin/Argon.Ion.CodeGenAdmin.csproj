@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-    <Sdk Name="ionpath.compiler" Version="2.0.4" />
+    <Sdk Name="ionpath.compiler" Version="2.1.0" />
     <PropertyGroup>
         <OutputType>Library</OutputType>
         <TargetFramework>net11.0</TargetFramework>

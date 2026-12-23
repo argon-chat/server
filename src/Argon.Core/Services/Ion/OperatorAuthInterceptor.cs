@@ -69,7 +69,8 @@ public sealed class OperatorAuthInterceptor(
             CertificateThumbprint = claims.FindFirst("operator_cert_thumbprint")!.Value,
         });
 
-        await next(context, ct);
+        // The caller hanging up does not stop a call halfway; see ArgonOrleansInterceptor.
+        await next(context, CancellationToken.None);
     }
 
     private static string? ExtractBearerToken(HttpContext httpContext)

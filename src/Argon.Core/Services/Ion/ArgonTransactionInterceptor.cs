@@ -27,7 +27,9 @@ public sealed class ArgonOrleansInterceptor : IIonInterceptor
         section.SetUserAppId(ctx.AppId);
         section.SetUserClient(ctx.Client);
         section.SetUserCity(ctx.Location.City);
-        return next(context, ct);
+        // Not ct: from Ion 2.1 it fires when the caller hangs up, and the grains behind these services
+        // commit in one step and notify, audit or grant in the next. A call that got in runs to its end.
+        return next(context, CancellationToken.None);
     }
 }
 

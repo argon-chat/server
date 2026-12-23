@@ -126,7 +126,8 @@ public sealed class AccountConsoleAuthInterceptor(
             }
         });
 
-        await next(context, ct);
+        // The caller hanging up does not stop a call halfway; see ArgonOrleansInterceptor.
+        await next(context, CancellationToken.None);
     }
 
     /// <summary>
