@@ -9,7 +9,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="KubernetesClient" Version="21.0.8" />
+        <PackageReference Include="KubernetesClient" Version="21.0.41" />
         <PackageReference Include="DnsClient" Version="1.8.0" />
         <PackageReference Include="Flurl.Http" Version="4.0.2" />
         <PackageReference Include="Flurl.Http.Newtonsoft" Version="0.9.1" />
